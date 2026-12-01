@@ -1,0 +1,50 @@
+{
+  "name": "hitsteps/kirby-analytics",
+  "description": "Real-time visitor analytics and heatmaps for your Kirby site.",
+  "type": "kirby-plugin",
+  "keywords": [
+    "kirby",
+    "kirby-cms",
+    "kirby-plugin",
+    "analytics",
+    "web analytics",
+    "real-time",
+    "visitors",
+    "heatmaps",
+    "hitsteps"
+  ],
+  "homepage": "https://www.hitsteps.com/",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Hitsteps",
+      "email": "support@hitsteps.com",
+      "homepage": "https://www.hitsteps.com/"
+    }
+  ],
+  "support": {
+    "email": "support@hitsteps.com",
+    "docs": "https://www.hitsteps.com/",
+    "issues": "https://github.com/Hitsteps/kirby-analytics/issues",
+    "source": "https://github.com/Hitsteps/kirby-analytics"
+  },
+  "require": {
+    "php": "^8.1",
+    "getkirby/composer-installer": "^1.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "Hitsteps\\KirbyAnalytics\\": "src/"
+    }
+  },
+  "extra": {
+    "kirby": {
+      "compatible": "^4.0 || ^5.0 || ^6.0"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "getkirby/composer-installer": true
+    }
+  }
+}
