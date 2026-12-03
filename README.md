@@ -45,7 +45,7 @@ To keep the code out of your repository, leave the option out and set the `HITST
 One script tag, placed before the closing `</head>` of your front-end HTML pages:
 
 ```html
-<script src="https://edgecdnplus.com/code?code=YOUR_CODE" async></script>
+<script src="https://hitsteps.dev/code?code=YOUR_CODE" async></script>
 ```
 
 The Panel, the API, content representations (JSON, XML, RSS), the error page, drafts and previews, and pages that already contain a Hitsteps tracking code are left unchanged. Remove any Hitsteps code you pasted into your templates earlier, so each page keeps one copy.

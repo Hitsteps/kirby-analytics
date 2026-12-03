@@ -12,7 +12,7 @@ use Throwable;
  */
 final class Plugin
 {
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.0.1';
 
     /** Signup link from the README, with the one platform source marker. */
     public const SIGNUP_URL = 'https://www.hitsteps.com/register.php?utm_source=kirby&utm_medium=plugin&utm_campaign=kirby_plugin';

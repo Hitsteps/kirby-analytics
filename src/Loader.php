@@ -11,7 +11,10 @@ namespace Hitsteps\KirbyAnalytics;
  */
 final class Loader
 {
-    public const SCRIPT_HOST = 'edgecdnplus.com';
+    public const SCRIPT_HOST = 'hitsteps.dev';
+
+    /** The earlier tag host. Its tags keep working and still count as a Hitsteps loader. */
+    private const LEGACY_SCRIPT_HOST = 'edgecdnplus.com';
 
     /** Template extensions Craft serves as HTML (no extension also means HTML). */
     private const HTML_EXTENSIONS = ['', 'html', 'htm', 'twig'];
@@ -59,12 +62,12 @@ final class Loader
     }
 
     /**
-     * A Hitsteps loader path: edgecdnplus.com/code or code.js (today's tag and the
-     * dashboard's advanced tracker), <sub>.hitsteps.com/code (white-label hosts), or a
+     * A Hitsteps loader path: hitsteps.dev/code or edgecdnplus.com/code, or code.js (today's
+     * tag, the earlier tag and the dashboard's advanced tracker), <sub>.hitsteps.com/code (white-label hosts), or a
      * legacy hitsteps.com/track.php, track.js.php or track.min.js.php. The
-     * tracker-manifest.json or tracking-code pages and edgecdnplus.com/codes.js are not.
+     * tracker-manifest.json or tracking-code pages and hitsteps.dev/codes.js are not.
      */
-    private const LOADER_PATH = '(?:(?:edgecdnplus|hitsteps)\.com/code(?:\.js)?(?![\w.-])'
+    private const LOADER_PATH = '(?:(?:(?:edgecdnplus|hitsteps)\.com|hitsteps\.dev)/code(?:\.js)?(?![\w.-])'
         . '|hitsteps\.com/track(?:\.min)?(?:\.js)?\.php(?![\w.-]))';
 
     /** A src/data-src value that loads Hitsteps: the URL itself starts with the loader host. */
@@ -99,14 +102,16 @@ final class Loader
      */
     public static function hasLoader(string $html): bool
     {
-        if (stripos($html, self::SCRIPT_HOST) === false && stripos($html, 'hitsteps.com') === false) {
+        if (stripos($html, self::SCRIPT_HOST) === false && stripos($html, self::LEGACY_SCRIPT_HOST) === false
+            && stripos($html, 'hitsteps.com') === false) {
             return false;
         }
         $tokens = self::scan($html);
         if ($tokens === null) {
             // PCRE gave up on a start tag: keep the old substring check, which can only skip a tag.
             $lower = strtolower($html);
-            return str_contains($lower, self::SCRIPT_HOST . '/code') || str_contains($lower, 'hitsteps.com/track');
+            return str_contains($lower, self::SCRIPT_HOST . '/code') || str_contains($lower, self::LEGACY_SCRIPT_HOST . '/code')
+                || str_contains($lower, 'hitsteps.com/track');
         }
         foreach ($tokens as $t) {
             if ($t['type'] === 'img' && self::srcIsLoader($t['attributes'])) {
