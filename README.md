@@ -6,7 +6,7 @@ Watch live visitors, page activity and heatmaps for your Kirby site. Hitsteps An
 
 - Kirby 4, 5 or 6
 - PHP 8.1 or later (as your Kirby version requires)
-- A Hitsteps account. [Create one for free](https://www.hitsteps.com/register.php?utm_source=kirby&utm_medium=plugin&utm_campaign=kirby_plugin), add your website and copy its tracking code.
+- A Hitsteps account. [Create one for free](https://www.hitsteps.com/register.php?utm_source=kirby&utm_medium=plugin&utm_campaign=kirby_plugin), add your website and copy its site code.
 
 ## Installation
 
@@ -26,8 +26,8 @@ git submodule add https://github.com/Hitsteps/kirby-analytics.git site/plugins/k
 
 ## Setup
 
-1. Copy the tracking code of your website from your Hitsteps dashboard.
-2. Add it to `site/config/config.php`. The whole code, the 37-character site code or its first 32 characters all work:
+1. Copy your site code: the 32 characters that follow `code=` in the tracking code, in the Tracking Code section of your Hitsteps site settings.
+2. Put it in place of `YOUR_SITE_CODE` in `site/config/config.php` (your 37-character site code works too):
 
 ```php
 <?php
