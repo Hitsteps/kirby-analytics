@@ -6,9 +6,11 @@
  * Adds the standard Hitsteps loader (one async <script> before </head>) to the
  * front-end HTML pages Kirby renders. Nothing is added to the Panel, the API,
  * JSON/XML/RSS representations, the error (404) page, drafts and previews,
- * pages that already carry a Hitsteps loader, or when the plugin is switched
- * off or the code is missing or invalid. Consent, masking and privacy behavior
- * stay with the Hitsteps site settings the loader reads.
+ * pages that already carry a Hitsteps loader, when the plugin is switched off,
+ * when the code is missing, invalid or malformed, or when the request host is
+ * not one of the hosts the code is bound to (the resolved site URL, every
+ * language URL and the hitsteps.analytics.hosts aliases). Consent, masking and
+ * privacy behavior stay with the Hitsteps site settings the loader reads.
  *
  * The tracking-code contract and the page rewrite are the same Loader class as
  * the Hitsteps Craft CMS plugin (src/Loader.php).
@@ -31,6 +33,9 @@ Kirby::plugin(
             // 32-hex site code, the 37-character site code or the whole tracking snippet; empty = HITSTEPS_SITE_CODE env.
             'code' => null,
             'enabled' => true,
+            // Extra hosts the code may load on, besides the resolved site and language URLs.
+            // www and apex forms of the same domain match automatically.
+            'hosts' => [],
         ],
         'hooks' => [
             'page.render:after' => function (string $contentType, array $data, string $html, Page $page) {

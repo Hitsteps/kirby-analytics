@@ -40,6 +40,24 @@ return [
 
 To keep the code out of your repository, leave the option out and set the `HITSTEPS_SITE_CODE` environment variable on your server instead. A domain-specific config file such as `config.example.com.php` keeps tracking on your live site only.
 
+### Which hosts it counts
+
+The code is bound to your site's own hosts: the URL in your Kirby config, your site root URL and every language URL. Tracking is only added when a request actually arrives at one of those hosts. `www` and the bare domain match as the same host.
+
+If your Kirby site is reachable on a host that is not in your Kirby config (an alternate domain, a preview alias), declare it:
+
+```php
+<?php
+return [
+    'hitsteps.analytics.code' => 'YOUR_SITE_CODE',
+    'hitsteps.analytics.hosts' => ['example.com', 'alias.example.com'],
+];
+```
+
+A request for an unrecognized host gets no tracking code, and the reason is written to your PHP error log once. Because the code never silently applies elsewhere, a copy of your config that ends up on another domain cannot load that domain's analytics under your name.
+
+In your Hitsteps dashboard, make sure the code you copied belongs to the site you are viewing. The plugin can verify the code's format and binding, but only your dashboard can confirm which code belongs to which site.
+
 ## What it adds
 
 One script tag, placed before the closing `</head>` of your front-end HTML pages:
@@ -48,13 +66,13 @@ One script tag, placed before the closing `</head>` of your front-end HTML pages
 <script src="https://hitsteps.dev/code?code=YOUR_CODE" async></script>
 ```
 
-The Panel, the API, content representations (JSON, XML, RSS), the error page, drafts and previews, and pages that already contain a Hitsteps tracking code are left unchanged. Remove any Hitsteps code you pasted into your templates earlier, so each page keeps one copy.
+The Panel, the API, content representations (JSON, XML, RSS), the error page, drafts and previews, pages reached on a host the code is not bound to, and pages that already contain a Hitsteps tracking code are left unchanged. Remove any Hitsteps code you pasted into your templates earlier, so each page keeps one copy.
 
 Your consent popup, masking and privacy choices stay in your Hitsteps site settings. Mention Hitsteps in your privacy policy.
 
 ## Switching it off and removing it
 
-To pause tracking, set `'hitsteps.analytics.enabled' => false` in your config, or rename the plugin folder to `_kirby-analytics`.
+To pause tracking, set `'hitsteps.analytics.enabled' => false` in your config (the strings `"0"`, `"false"`, `"off"` and `"no"` count as off too), or rename the plugin folder to `_kirby-analytics`. Any other value for `enabled` counts as off and is logged, so a typo cannot turn tracking back on by accident.
 
 To remove it, run `composer remove hitsteps/kirby-analytics` or delete the `site/plugins/kirby-analytics` folder, then delete the `hitsteps.analytics.*` lines from your config.
 

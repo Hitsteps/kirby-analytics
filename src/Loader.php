@@ -56,6 +56,62 @@ final class Loader
         return self::normalize($input) ?? $input;
     }
 
+    /**
+     * The bare lowercase host of a URL or host value: scheme, userinfo, port and
+     * path are removed, the trailing dot is dropped and IDNs become punycode when
+     * the intl extension is available. Used to bind a configured site code to the
+     * hosts of the resolved site (HIT-21842).
+     */
+    public static function normalizeHost(mixed $value): string
+    {
+        if (!is_scalar($value)) {
+            return '';
+        }
+        $value = trim((string)$value);
+        if ($value === '') {
+            return '';
+        }
+        if (strpos($value, '://') === false && !str_starts_with($value, '//')) {
+            $value = 'http://' . $value;
+        }
+        $parts = parse_url($value);
+        $host = is_array($parts) && isset($parts['host']) && is_string($parts['host']) ? trim($parts['host']) : '';
+        if ($host === '') {
+            return '';
+        }
+        $host = strtolower(rtrim($host, '.'));
+        if ($host !== '' && function_exists('idn_to_ascii') && defined('INTL_IDNA_VARIANT_UTS46')) {
+            $ascii = @idn_to_ascii($host, IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
+            if (is_string($ascii) && $ascii !== '') {
+                $host = strtolower($ascii);
+            }
+        }
+        return $host;
+    }
+
+    /**
+     * True when the request host is one of the bound hosts. The www. and apex
+     * (bare) forms of the same registrable domain count as the same host, so a
+     * redirect between them cannot switch the configured tracker off.
+     */
+    public static function hostMatches(mixed $requestHost, array $boundHosts): bool
+    {
+        $requestHost = self::normalizeHost($requestHost);
+        if ($requestHost === '') {
+            return false;
+        }
+        foreach ($boundHosts as $host) {
+            $host = self::normalizeHost($host);
+            if ($host === '') {
+                continue;
+            }
+            if ($requestHost === $host || $requestHost === 'www.' . $host || $host === 'www.' . $requestHost) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static function scriptTag(string $code): string
     {
         return '<script src="https://' . self::SCRIPT_HOST . '/code?code=' . $code . '" async></script>';
