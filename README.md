@@ -6,7 +6,7 @@ Watch live visitors, page activity and heatmaps for your Kirby site. Hitsteps An
 
 - Kirby 4, 5 or 6
 - PHP 8.1 or later (as your Kirby version requires)
-- A Hitsteps account. [Create one for free](https://www.hitsteps.com/register.php?utm_source=kirby&utm_medium=plugin&utm_campaign=kirby_plugin), add your website and copy its site code.
+- A Hitsteps account. [Start your 7-day Pro trial](https://www.hitsteps.com/register.php?utm_source=kirby&utm_medium=plugin&utm_campaign=kirby_plugin), add your website and copy its site code.
 
 ## Installation
 
