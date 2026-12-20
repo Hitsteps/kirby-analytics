@@ -6,7 +6,7 @@ Watch live visitors, page activity and heatmaps for your Kirby site. Hitsteps An
 
 - Kirby 4, 5 or 6
 - PHP 8.1 or later (as your Kirby version requires)
-- A Hitsteps account. [Start your 7-day Pro trial](https://www.hitsteps.com/register.php?utm_source=kirby&utm_medium=plugin&utm_campaign=kirby_plugin), add your website and copy its site code.
+- A Hitsteps account. [Create a Hitsteps account](https://www.hitsteps.com/register.php?utm_source=kirby&utm_medium=plugin&utm_campaign=kirby_plugin), add your website during setup and copy its site code. New accounts choose a plan and add a card to start the 7-day Pro trial.
 
 ## Installation
 
@@ -26,7 +26,7 @@ git submodule add https://github.com/Hitsteps/kirby-analytics.git site/plugins/k
 
 ## Setup
 
-1. Copy your site code: the 32 characters that follow `code=` in the tracking code, in the Tracking Code section of your Hitsteps site settings.
+1. Copy your site code: the 32 characters that follow `code=` in the tracking code. During setup, Hitsteps shows it on the tracking code page after you add your website. With dashboard access, it is in the Tracking Code section of your Hitsteps site settings.
 2. Put it in place of `YOUR_SITE_CODE` in `site/config/config.php` (your 37-character site code works too):
 
 ```php
@@ -36,7 +36,9 @@ return [
 ];
 ```
 
-3. Open your site in a private window and watch your visit arrive in the Hitsteps dashboard.
+3. Open your published site in a private window or on a phone where your visits are not excluded. Loading the code alone does not confirm a visit.
+   - Signed up directly and still waiting to start your trial? Within seven days of signup, return to the tracking code page in Hitsteps. Look for “First visit recorded”.
+   - Already have dashboard access? Open the live dashboard and look for your visit.
 
 To keep the code out of your repository, leave the option out and set the `HITSTEPS_SITE_CODE` environment variable on your server instead. A domain-specific config file such as `config.example.com.php` keeps tracking on your live site only.
 
@@ -56,7 +58,7 @@ return [
 
 A request for an unrecognized host gets no tracking code, and the reason is written to your PHP error log once. Because the code never silently applies elsewhere, a copy of your config that ends up on another domain cannot load that domain's analytics under your name.
 
-In your Hitsteps dashboard, make sure the code you copied belongs to the site you are viewing. The plugin can verify the code's format and binding, but only your dashboard can confirm which code belongs to which site.
+In your Hitsteps dashboard, or on the tracking code page while your account is pending, make sure the code you copied belongs to the site you are viewing. The plugin can verify the code's format and binding, but only your Hitsteps account can confirm which code belongs to which site.
 
 ## What it adds
 
