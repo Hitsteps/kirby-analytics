@@ -114,7 +114,7 @@ final class Loader
 
     public static function scriptTag(string $code): string
     {
-        return '<script src="https://' . self::SCRIPT_HOST . '/code?code=' . $code . '" async></script>';
+        return '<script data-cfasync="false" src="https://' . self::SCRIPT_HOST . '/code?code=' . $code . '" async></script>';
     }
 
     /**
