@@ -65,7 +65,7 @@ In your Hitsteps dashboard, or on the tracking code page while your account is p
 One script tag, placed before the closing `</head>` of your front-end HTML pages:
 
 ```html
-<script src="https://hitsteps.dev/code?code=YOUR_CODE" async></script>
+<script data-cfasync="false" src="https://hitsteps.dev/code?code=YOUR_CODE" async></script>
 ```
 
 The Panel, the API, content representations (JSON, XML, RSS), the error page, drafts and previews, pages reached on a host the code is not bound to, and pages that already contain a Hitsteps tracking code are left unchanged. Remove any Hitsteps code you pasted into your templates earlier, so each page keeps one copy.
