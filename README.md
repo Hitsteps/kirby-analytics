@@ -2,11 +2,17 @@
 
 Watch live visitors, page activity and heatmaps for your Kirby site. Hitsteps Analytics adds your Hitsteps tracking code to the public pages of your site, so there is no template to edit.
 
+![Hitsteps live visitors and visitor journey, example data](https://raw.githubusercontent.com/Hitsteps/kirby-analytics/main/docs/images/live-visitors.png)
+
+![Hitsteps click heatmap on a page, example data](https://raw.githubusercontent.com/Hitsteps/kirby-analytics/main/docs/images/click-heatmap.png)
+
+See each step for Kirby, including how to check your first visit, in the [Kirby install guide](https://www.hitsteps.com/plugin/?type=kirby).
+
 ## Requirements
 
 - Kirby 4, 5 or 6
 - PHP 8.1 or later (as your Kirby version requires)
-- A Hitsteps account. [Create a Hitsteps account](https://www.hitsteps.com/register.php?utm_source=kirby&utm_medium=plugin&utm_campaign=kirby_plugin), add your website during setup and copy its site code. New accounts choose a plan and add a card to start the 7-day Pro trial.
+- A Hitsteps account. [Create a Hitsteps account](https://www.hitsteps.com/register.php?utm_source=kirby&utm_medium=plugin&utm_campaign=kirby_plugin), add your website during setup and copy its site code. New accounts choose a plan and confirm a card to start the 7-day trial. Billing starts after the trial unless you cancel before it ends.
 
 ## Installation
 
